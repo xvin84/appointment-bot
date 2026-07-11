@@ -1,14 +1,14 @@
-# Appointment Bot — Telegram booking bot
+# Appointment Bot - Telegram booking bot
 
 **English** | [Русский](README.ru.md)
 
-A Telegram bot that lets clients **book an appointment in a few taps** — pick a
-service, a day and a free time slot — while the owner manages services and working
+A Telegram bot that lets clients **book an appointment in a few taps** - pick a
+service, a day and a free time slot - while the owner manages services and working
 hours from an in-bot admin panel, gets notified on every booking, and the bot sends
 clients a reminder before their visit.
 
 Built for the small-business booking use case (salons, tutors, clinics, coaches) on
-aiogram 3 with SQLite — no external services to run.
+aiogram 3 with SQLite - no external services to run.
 
 ## Features
 
@@ -35,7 +35,7 @@ kept independent of the database and Telegram so the rules are easy to test:
 
 > given the day's opening hours, the service duration, the slot step, the already
 > booked intervals and an optional earliest start, return the start times a client
-> can pick — excluding anything that overlaps an existing booking or falls in the past.
+> can pick - excluding anything that overlaps an existing booking or falls in the past.
 
 The database layer feeds it real working hours and bookings ([`services/booking.py`](services/booking.py)),
 and `create_booking` re-checks for overlap inside the transaction, with a
@@ -49,10 +49,10 @@ uv sync
 uv run python main.py
 ```
 
-On first start the bot seeds one demo service and Mon–Fri 10:00–19:00 hours, so it's
+On first start the bot seeds one demo service and Mon-Fri 10:00-19:00 hours, so it's
 bookable immediately. Set `ADMIN_IDS` to your Telegram id (via `@userinfobot`) and
 use `/admin` to add your real services and hours. SQLite means there's nothing else
-to install — deploy is a single process on any cheap VPS.
+to install - deploy is a single process on any cheap VPS.
 
 ## Tests
 
