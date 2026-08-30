@@ -23,6 +23,26 @@ aiogram 3 with SQLite - no external services to run.
   weekday, view upcoming bookings and cancel them.
 - Instant notification on every new booking; the client is notified on cancellation.
 
+## How it looks
+
+The client picks a service, a day and a time, and only genuinely free slots are shown:
+
+| ![Choosing a service](docs/screenshots/choose-service.jpg) | ![Choosing a day](docs/screenshots/choose-day.jpg) |
+| --- | --- |
+
+| ![Free slots](docs/screenshots/free-slots.jpg) | ![Booking confirmation](docs/screenshots/confirm.jpg) |
+| --- | --- |
+
+Once 10:30 is booked, that time disappears from the list, together with the
+neighbouring slots that would overlap a 45-minute service:
+
+![Booked time is gone from the list](docs/screenshots/slot-taken.jpg)
+
+The owner adds services inside the bot and is notified about every new booking:
+
+| ![Admin panel](docs/screenshots/admin-add-service.jpg) | ![Owner notification](docs/screenshots/owner-notification.jpg) |
+| --- | --- |
+
 ## Stack
 
 Python 3.12 · aiogram 3 · SQLAlchemy 2.0 (async) + **SQLite** (aiosqlite) ·
@@ -53,6 +73,13 @@ On first start the bot seeds one demo service and Mon-Fri 10:00-19:00 hours, so 
 bookable immediately. Set `ADMIN_IDS` to your Telegram id (via `@userinfobot`) and
 use `/admin` to add your real services and hours. SQLite means there's nothing else
 to install - deploy is a single process on any cheap VPS.
+
+If the Telegram API is not reachable directly, set `BOT_PROXY` in `.env` and install
+the optional dependency:
+
+```bash
+uv sync --extra proxy
+```
 
 ## Tests
 
