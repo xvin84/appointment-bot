@@ -7,6 +7,7 @@ import logging
 
 from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
+from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.enums import ParseMode
 from aiogram.types import BotCommand
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
@@ -28,8 +29,9 @@ async def seed_demo_data() -> None:
     is bookable out of the box for a demo. Real setup is done via /admin."""
     if await repo.list_active_services():
         return
-    if any(await repo.get_working_hours(d) for d in range(7)):
-        return
+    for weekday in range(7):
+        if await repo.get_working_hours(weekday):
+            return
     await repo.add_service("Консультация", 30, 0)
     for weekday in range(5):  # Mon–Fri
         await repo.set_working_hours(weekday, dt.time(10, 0), dt.time(19, 0), is_open=True)
@@ -41,7 +43,15 @@ async def main() -> None:
     await init_db()
     await seed_demo_data()
 
-    bot = Bot(token=settings.bot_token, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+    proxy = settings.bot_proxy or None
+    session = AiohttpSession(proxy=proxy) if proxy else None
+    if proxy:
+        logger.info("Using proxy for Telegram API: %s", proxy)
+    bot = Bot(
+        token=settings.bot_token,
+        session=session,
+        default=DefaultBotProperties(parse_mode=ParseMode.HTML),
+    )
     dp = Dispatcher()
     dp.include_router(admin_router)
     dp.include_router(start_router)

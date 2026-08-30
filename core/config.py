@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     # IANA timezone the business operates in.
     timezone: str = "Europe/Moscow"
 
+    # Optional proxy for the Telegram API, e.g. "http://127.0.0.1:10809".
+    # Leave empty to connect directly.
+    bot_proxy: str = ""
+
     @field_validator("admin_ids")
     @classmethod
     def _strip(cls, v: str) -> str:
